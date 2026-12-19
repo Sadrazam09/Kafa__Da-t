@@ -1,2 +1,2 @@
-# Kafa__Da-t
+# Kafa__Dağıt
 EĞLENCE VE VİRAL İÇERİK SİTESİ
