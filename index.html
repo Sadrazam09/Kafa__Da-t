@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kafa_Dağıt — Eğlence ve Viral İçerik</title>
+  <title>Kafa_Dağıt — Eğlence, Testler & Viral İçerikler</title>
+  <link rel="icon" href="data:," />
   <style>
     :root {
-      --bg: #0e1117;
+      --bg: #0d1117;
       --card: #161b22;
       --text: #e6edf3;
       --muted: #8b949e;
       --accent: #ff4d6d;
+      --accent-2: #7c3aed;
       --border: #30363d;
     }
     * { box-sizing: border-box; }
@@ -24,8 +26,9 @@
     header {
       position: sticky;
       top: 0;
+      z-index: 10;
       backdrop-filter: blur(10px);
-      background: rgba(14, 17, 23, 0.85);
+      background: rgba(13, 17, 23, 0.92);
       border-bottom: 1px solid var(--border);
       padding: 1rem 1.25rem;
       display: flex;
@@ -34,14 +37,14 @@
       align-items: center;
       justify-content: space-between;
     }
-    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; }
+    .brand { font-size: 1.3rem; font-weight: 800; }
     .brand span { color: var(--accent); }
     .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     button {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.85rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 999px;
       cursor: pointer;
       font-size: 0.9rem;
@@ -52,39 +55,70 @@
       color: #fff;
       font-weight: 600;
     }
-    main {
+    .container {
       max-width: 980px;
       margin: 1.5rem auto;
       padding: 0 1.25rem;
+    }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 1rem;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
+      border-radius: 16px;
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
     .tag {
       align-self: flex-start;
       font-size: 0.75rem;
-      padding: 0.2rem 0.6rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
       background: rgba(255, 77, 109, 0.15);
       color: #ff8fa3;
     }
-    .card h2 { margin: 0; font-size: 1.05rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .tag.viral { background: rgba(124, 58, 237, 0.2); color: #c4b5fd; }
+    .tag.test { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .card h2 { margin: 0; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
     .actions {
       margin-top: auto;
-      padding-top: 0.5rem;
+      padding-top: 0.6rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
+    }
+    .quiz-box {
+      background: linear-gradient(135deg, #161b22, #1f172a);
+      border: 1px solid var(--accent-2);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .quiz-box h2 { margin: 0.35rem 0; font-size: 1.2rem; }
+    .quiz-options {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+    .quiz-options button {
+      border-radius: 10px;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+    }
+    .quiz-result {
+      margin-top: 0.85rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      background: rgba(124, 58, 237, 0.18);
+      font-weight: 600;
     }
     .toast {
       position: fixed;
@@ -108,23 +142,44 @@
     <div class="brand">Kafa_<span>Dağıt</span></div>
     <div class="controls" id="filters">
       <button class="active" data-cat="all">Tümü</button>
-      <button data-cat="caps">Caps & Mizah</button>
-      <button data-cat="liste">Listeler</button>
-      <button data-cat="test">Kafa Testi</button>
-      <button class="primary" id="randomBtn">Rastgele Kart</button>
+      <button data-cat="eglence">Eğlence</button>
+      <button data-cat="viral">Viral</button>
+      <button data-cat="test">Testler</button>
+      <button class="primary" id="randomBtn">Rastgele</button>
     </div>
   </header>
 
-  <main id="feed"></main>
-  <div class="toast" id="toast">Bağlantı kopyalandı</div>
+  <main class="container">
+    <section class="quiz-box" id="quizSection">
+      <span class="tag test">Hızlı Test</span>
+      <h2 id="quizQuestion"></h2>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div id="quizResult"></div>
+    </section>
+
+    <section class="grid" id="feed"></section>
+  </main>
+
+  <div class="toast" id="toast">Bağlantı kopyalandı!</div>
 
   <script>
     const items = [
-      { id: 1, cat: "caps", title: "Pazartesi sabahı alarmı", body: "5 dakika daha uyuyayım derken öğlen kuşağına uyanma sanatı.", likes: 128 },
-      { id: 2, cat: "liste", title: "Gece 02:00'de gelen 5 parlak fikir", body: "Sabah notlara bakınca hiçbirinin neden mantıklı geldiğini anlamamak.", likes: 94 },
-      { id: 3, cat: "test", title: "Hangi atıştırmalıksın?", body: "Cevap: Buzdolabının kapağını açıp 30 saniye baktıktan sonra su içmek.", likes: 211 },
-      { id: 4, cat: "caps", title: "Kod tek seferde çalışınca", body: "Hata yok ama kesin bir yerde gizli bir şey bozuldu.", likes: 176 }
+      { id: 1, cat: "eglence", label: "Eğlence", title: "Pazartesi alarmı sendromu", body: "5 dakika daha uyuyayım derken öğleden sonra uyanma sanatı.", likes: 128 },
+      { id: 2, cat: "viral", label: "Viral", title: "Gece 03:00'te gelen dev projeler", body: "Sabah notlara bakınca 'Ben bunu hangi kafayla yazdım?' anı.", likes: 245 },
+      { id: 3, cat: "viral", label: "Viral", title: "Buzdolabına boş boş bakmak", body: "İçinde yeni bir şey oluşmadı ama yine de 3. kez kontrol ediliyor.", likes: 312 },
+      { id: 4, cat: "eglence", label: "Eğlence", title: "Kod ilk seferde hatasız çalışınca", body: "Sevinmek yerine 'Acaba nerede gizli bir şey patladı?' paniği.", likes: 189 },
+      { id: 5, cat: "test", label: "Test", title: "Hangi gece kuşu tipsin?", body: "Sadece '1 video daha' deyip güneşin doğuşunu izleyenler burada mı?", likes: 154 },
+      { id: 6, cat: "test", label: "Test", title: "Arkadaş grubundaki rolün ne?", body: "Planı kuran mı, son dakika iptal eden mi, yoksa sadece izleyen mi?", likes: 201 }
     ];
+
+    const quizData = {
+      question: "Hafta sonu planın son dakika iptal oldu. İlk tepkin ne olur?",
+      options: [
+        { text: "Pijamaları giyer, dizi/oyun moduna geçerim", result: "Sen tam bir <strong>Konfor Ustası</strong>sın! Evde mutlu olmak senin süper gücün." },
+        { text: "Hemen başka birini arayıp yeni plan kurarım", result: "Sen <strong>Sosyal Enerji Deposu</strong>sun! Asla boş duramıyorsun." },
+        { text: "Balkona çıkıp kahveyle hayatı sorgularım", result: "Sen <strong>Gece Filozofu</strong>sun! Kafa dağıtmak için sessizlik yeterli." }
+      ]
+    };
 
     const feed = document.getElementById("feed");
     const toast = document.getElementById("toast");
@@ -133,12 +188,12 @@
     function render(list) {
       feed.innerHTML = list.map(item => `
         <article class="card" id="card-${item.id}">
-          <span class="tag">${item.cat}</span>
+          <span class="tag ${item.cat}">${item.label}</span>
           <h2>${item.title}</h2>
           <p>${item.body}</p>
           <div class="actions">
-            <button onclick="likeItem(${item.id}, this)">Beğen (${item.likes})</button>
-            <button onclick="copyLink(${item.id})">Paylaş</button>
+            <button type="button" onclick="likeItem(${item.id}, this)">Beğen (${item.likes})</button>
+            <button type="button" onclick="copyLink(${item.id})">Paylaş</button>
           </div>
         </article>
       `).join("");
@@ -146,24 +201,46 @@
 
     function likeItem(id, btn) {
       const item = items.find(x => x.id === id);
+      if (!item) return;
       item.likes += 1;
       btn.textContent = Beğen (${item.likes});
     }
 
     function copyLink(id) {
       const url = ${location.origin}${location.pathname}#card-${id};
-      navigator.clipboard?.writeText(url);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 1600);
     }
 
+    function loadQuiz() {
+      document.getElementById("quizQuestion").textContent = quizData.question;
+      const optionsEl = document.getElementById("quizOptions");
+      const resultEl = document.getElementById("quizResult");
+      optionsEl.innerHTML = "";
+      resultEl.innerHTML = "";
+
+      quizData.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => {
+          resultEl.className = "quiz-result";
+          resultEl.innerHTML = opt.result;
+        });
+        optionsEl.appendChild(btn);
+      });
+    }
+
     document.getElementById("filters").addEventListener("click", (e) => {
-      const cat = e.target.dataset.cat;
-      if (!cat) return;
-      activeCat = cat;
+      const btn = e.target.closest("button[data-cat]");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
       document.querySelectorAll("#filters button[data-cat]").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      render(cat === "all" ? items : items.filter(x => x.cat === cat));
+      btn.classList.add("active");
+      render(activeCat === "all" ? items : items.filter(x => x.cat === activeCat));
     });
 
     document.getElementById("randomBtn").addEventListener("click", () => {
@@ -172,6 +249,7 @@
       render([pick]);
     });
 
+    loadQuiz();
     render(items);
   </script>
 </body>
