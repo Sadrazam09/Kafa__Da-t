@@ -1,1 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kafa_Dağıt — Eğlence ve Viral İçerik</title>
+  <style>
+    :root {
+      --bg: #0e1117;
+      --card: #161b22;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #ff4d6d;
+      --border: #30363d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(14, 17, 23, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.active, button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    main {
+      max-width: 980px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .tag {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 77, 109, 0.15);
+      color: #ff8fa3;
+    }
+    .card h2 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .actions {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #238636;
+      color: #fff;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Kafa_<span>Dağıt</span></div>
+    <div class="controls" id="filters">
+      <button class="active" data-cat="all">Tümü</button>
+      <button data-cat="caps">Caps & Mizah</button>
+      <button data-cat="liste">Listeler</button>
+      <button data-cat="test">Kafa Testi</button>
+      <button class="primary" id="randomBtn">Rastgele Kart</button>
+    </div>
+  </header>
 
+  <main id="feed"></main>
+  <div class="toast" id="toast">Bağlantı kopyalandı</div>
+
+  <script>
+    const items = [
+      { id: 1, cat: "caps", title: "Pazartesi sabahı alarmı", body: "5 dakika daha uyuyayım derken öğlen kuşağına uyanma sanatı.", likes: 128 },
+      { id: 2, cat: "liste", title: "Gece 02:00'de gelen 5 parlak fikir", body: "Sabah notlara bakınca hiçbirinin neden mantıklı geldiğini anlamamak.", likes: 94 },
+      { id: 3, cat: "test", title: "Hangi atıştırmalıksın?", body: "Cevap: Buzdolabının kapağını açıp 30 saniye baktıktan sonra su içmek.", likes: 211 },
+      { id: 4, cat: "caps", title: "Kod tek seferde çalışınca", body: "Hata yok ama kesin bir yerde gizli bir şey bozuldu.", likes: 176 }
+    ];
+
+    const feed = document.getElementById("feed");
+    const toast = document.getElementById("toast");
+    let activeCat = "all";
+
+    function render(list) {
+      feed.innerHTML = list.map(item => `
+        <article class="card" id="card-${item.id}">
+          <span class="tag">${item.cat}</span>
+          <h2>${item.title}</h2>
+          <p>${item.body}</p>
+          <div class="actions">
+            <button onclick="likeItem(${item.id}, this)">Beğen (${item.likes})</button>
+            <button onclick="copyLink(${item.id})">Paylaş</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function likeItem(id, btn) {
+      const item = items.find(x => x.id === id);
+      item.likes += 1;
+      btn.textContent = Beğen (${item.likes});
+    }
+
+    function copyLink(id) {
+      const url = ${location.origin}${location.pathname}#card-${id};
+      navigator.clipboard?.writeText(url);
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const cat = e.target.dataset.cat;
+      if (!cat) return;
+      activeCat = cat;
+      document.querySelectorAll("#filters button[data-cat]").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      render(cat === "all" ? items : items.filter(x => x.cat === cat));
+    });
+
+    document.getElementById("randomBtn").addEventListener("click", () => {
+      const pool = activeCat === "all" ? items : items.filter(x => x.cat === activeCat);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      render([pick]);
+    });
+
+    render(items);
+  </script>
+</body>
+</html>
