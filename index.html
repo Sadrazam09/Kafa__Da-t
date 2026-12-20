@@ -9,7 +9,6 @@
     :root {
       --bg: #0d1117;
       --panel: #161b22;
-      --panel-2: #1c222b;
       --text: #e6edf3;
       --muted: #9aa4b2;
       --accent: #ff4d6d;
@@ -39,9 +38,9 @@
       align-items: center;
       justify-content: space-between;
     }
-    .brand { font-size: 21px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand { font-size: 21px; font-weight: 800; }
     .brand span { color: var(--accent); }
-    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; }
     button, input {
       background: #21262d;
       color: var(--text);
@@ -49,14 +48,7 @@
       font-family: inherit;
       font-size: 14px;
     }
-    button {
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    button:hover { border-color: #586069; }
-    button:active { transform: scale(0.96); }
+    button { padding: 7px 14px; border-radius: 999px; cursor: pointer; }
     button.active, button.primary {
       background: var(--accent);
       border-color: var(--accent);
@@ -68,7 +60,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .card {
       background: var(--panel);
@@ -79,24 +71,9 @@
       flex-direction: column;
       gap: 12px;
     }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .card h3 { margin: 0; font-size: 17px; }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(124, 58, 237, 0.22);
-      color: #d8b4fe;
-    }
-    .badge.game { background: rgba(255, 77, 109, 0.2); color: #ff8fa3; }
-    .badge.tool { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
-    .badge.poll { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(124, 58, 237, 0.22); color: #d8b4fe; }
     .muted { color: var(--muted); font-size: 13px; margin: 0; }
     .big-out {
       background: rgba(255, 255, 255, 0.04);
@@ -104,70 +81,36 @@
       border-radius: 12px;
       padding: 14px;
       text-align: center;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
-      min-height: 58px;
+      min-height: 56px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .reflex-pad {
       border-radius: 12px;
-      padding: 26px 14px;
+      padding: 24px 14px;
       text-align: center;
       font-weight: 700;
       cursor: pointer;
       user-select: none;
       background: #21262d;
       border: 1px solid var(--border);
-      transition: background 0.12s ease;
     }
     .reflex-pad.wait { background: #7f1d1d; border-color: #ef4444; }
     .reflex-pad.go { background: #14532d; border-color: #22c55e; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .row input {
-      flex: 1;
-      min-width: 90px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      outline: none;
-    }
-    .poll-opt {
-      width: 100%;
-      border-radius: 10px;
-      text-align: left;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .poll-bar {
-      height: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 4px;
-    }
-    .poll-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row input { flex: 1; min-width: 90px; padding: 8px 12px; border-radius: 10px; }
+    .poll-opt { width: 100%; border-radius: 10px; text-align: left; padding: 10px 12px; display: flex; justify-content: space-between; }
     .quiz-box {
       background: linear-gradient(135deg, #161b22, #1e1830);
       border: 1px solid var(--accent-2);
       border-radius: 18px;
       padding: 20px;
-      margin-bottom: 24px;
     }
     .quiz-options { display: grid; gap: 8px; margin-top: 12px; }
     .quiz-options button { border-radius: 12px; text-align: left; padding: 11px 14px; }
-    .progress-bar {
-      width: 100%;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0 14px;
-    }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width 0.25s ease; }
     .toast {
       position: fixed;
       bottom: 20px;
@@ -177,7 +120,6 @@
       color: #fff;
       padding: 8px 16px;
       border-radius: 10px;
-      font-size: 14px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -198,22 +140,14 @@
 
   <main>
     <section class="grid" id="cardsGrid">
-      <!-- 1. Refleks Testi -->
       <article class="card" data-kind="game">
-        <div class="card-head">
-          <h3>Refleks Testi</h3>
-          <span class="badge game">Oyun</span>
-        </div>
-        <p class="muted">Yeşile döndüğü an tıkla. En iyi skor: <strong id="reflexBest">-</strong></p>
+        <div class="card-head"><h3>Refleks Testi</h3><span class="badge">Oyun</span></div>
+        <p class="muted">En iyi: <strong id="reflexBest">-</strong></p>
         <div class="reflex-pad" id="reflexPad">Başlamak için tıkla</div>
       </article>
 
-      <!-- 2. 10 Saniye Tıklama (CPS) -->
       <article class="card" data-kind="game">
-        <div class="card-head">
-          <h3>10 Saniye Tıklama</h3>
-          <span class="badge game">Oyun</span>
-        </div>
+        <div class="card-head"><h3>10 Saniye Tıklama</h3><span class="badge">Oyun</span></div>
         <p class="muted">Rekor: <strong id="cpsBest">0</strong> tık</p>
         <div class="big-out" id="cpsStatus">Hazır (10.0s)</div>
         <div class="row">
@@ -222,13 +156,8 @@
         </div>
       </article>
 
-      <!-- 3. Sayı Tahmini -->
       <article class="card" data-kind="game">
-        <div class="card-head">
-          <h3>Sayı Tahmini (1–100)</h3>
-          <span class="badge game">Oyun</span>
-        </div>
-        <p class="muted" id="guessInfo">Aklımdan 1 ile 100 arasında bir sayı tuttum.</p>
+        <div class="card-head"><h3>Sayı Tahmini (1-100)</h3><span class="badge">Oyun</span></div>
         <div class="big-out" id="guessOut">Tahminini gir</div>
         <div class="row">
           <input type="number" id="guessInput" min="1" max="100" placeholder="1-100" />
@@ -237,263 +166,242 @@
         </div>
       </article>
 
-      <!-- 4. Zar & Yazı-Tura -->
       <article class="card" data-kind="tool">
-        <div class="card-head">
-          <h3>Zar & Yazı-Tura</h3>
-          <span class="badge tool">Araç</span>
-        </div>
-        <p class="muted">Karar veremiyorsan şansa bırak.</p>
+        <div class="card-head"><h3>Zar & Yazı-Tura</h3><span class="badge">Araç</span></div>
         <div class="big-out" id="luckOut">Seçim yap</div>
         <div class="row">
-          <button type="button" class="primary" id="rollDice" style="flex:1;">Zar At (1-6)</button>
+          <button type="button" class="primary" id="rollDice" style="flex:1;">Zar At</button>
           <button type="button" id="flipCoin" style="flex:1;">Yazı / Tura</button>
         </div>
       </article>
 
-      <!-- 5. Rastgele Öneri Üretici -->
       <article class="card" data-kind="tool">
-        <div class="card-head">
-          <h3>Ne Yapsam Üreticisi</h3>
-          <span class="badge tool">Araç</span>
-        </div>
-        <p class="muted">Canın sıkıldığında tek tıkla net öneri.</p>
-        <div class="big-out" id="pickOut" style="font-size:16px;">Kategori seç</div>
+        <div class="card-head"><h3>Ne Yapsam</h3><span class="badge">Araç</span></div>
+        <div class="big-out" id="pickOut">Kategori seç</div>
         <div class="row">
-          <button type="button" data-pick="izle" style="flex:1;">Ne İzlesem?</button>
-          <button type="button" data-pick="ye" style="flex:1;">Ne Yesem?</button>
+          <button type="button" data-pick="izle" style="flex:1;">İzle</button>
+          <button type="button" data-pick="ye" style="flex:1;">Ye</button>
           <button type="button" data-pick="yap" style="flex:1;">Aktivite</button>
         </div>
       </article>
 
-      <!-- 6. Canlı Anketler -->
       <article class="card" data-kind="poll">
-        <div class="card-head">
-          <h3>Bunu mu, Bunu mu?</h3>
-          <span class="badge poll">Anket</span>
-        </div>
+        <div class="card-head"><h3>Bunu mu, Bunu mu?</h3><span class="badge">Anket</span></div>
         <p class="muted" id="pollQ"></p>
         <div id="pollBody" style="display:grid;gap:8px;"></div>
-        <div class="row">
-          <button type="button" id="nextPollBtn" style="flex:1;">Sıradaki Soru</button>
-        </div>
+        <button type="button" id="nextPollBtn">Sıradaki Soru</button>
       </article>
     </section>
 
     <section class="quiz-box" id="quizBox"></section>
   </main>
 
-  <div class="toast" id="toast">Kopyalandı!</div>
+  <div class="toast" id="toast">Kaydedildi!</div>
 
   <script>
-    const toast = document.getElementById("toast");
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1600);
-    }
-
-    // Tabs filter
-    document.getElementById("tabs").onclick = (e) => {
-      const btn = e.target.closest("button[data-view]");
-      if (!btn) return;
-      const view = btn.dataset.view;
-      document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b === btn));
-      document.querySelectorAll("#cardsGrid .card").forEach(c => {
-        c.style.display = (view === "all" || c.dataset.kind === view) ? "flex" : "none";
-      });
-    };
-
-    // 1. Refleks Testi
-    const reflexPad = document.getElementById("reflexPad");
-    const reflexBestEl = document.getElementById("reflexBest");
-    let rState = "idle", rTimer = null, rStart = 0;
-    let rBest = Number(localStorage.getItem("kd_reflex_best") || 0);
-    if (rBest) reflexBestEl.textContent = rBest + " ms";
-
-    reflexPad.onclick = () => {
-      if (rState === "idle" || rState === "done") {
-        rState = "wait";
-        reflexPad.className = "reflex-pad wait";
-        reflexPad.textContent = "Bekle... yeşili görünce tıkla";
-        rTimer = setTimeout(() => {
-          rState = "go";
-          rStart = performance.now();
-          reflexPad.className = "reflex-pad go";
-          reflexPad.textContent = "ŞİMDİ TIKLA!";
-        }, 1200 + Math.random() * 2500);
-      } else if (rState === "wait") {
-        clearTimeout(rTimer);
-        rState = "idle";
-        reflexPad.className = "reflex-pad";
-        reflexPad.textContent = "Erken bastın! Tekrar tıkla";
-      } else if (rState === "go") {
-        const ms = Math.round(performance.now() - rStart);
-        rState = "done";
-        reflexPad.className = "reflex-pad";
-        reflexPad.textContent = ms + " ms — Tekrar denemek için tıkla";
-        if (!rBest || ms < rBest) {
-          rBest = ms;
-          localStorage.setItem("kd_reflex_best", String(rBest));
-          reflexBestEl.textContent = rBest + " ms";
-          showToast("Yeni refleks rekoru!");
+    (function () {
+      const store = {
+        get(k, fallback) {
+          try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(fallback)); }
+          catch (_) { return fallback; }
+        },
+        set(k, v) {
+          try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
         }
-      }
-    };
-
-    // 2. 10 Saniye Tıklama (CPS)
-    const cpsStatus = document.getElementById("cpsStatus");
-    const cpsBtn = document.getElementById("cpsBtn");
-    const cpsBestEl = document.getElementById("cpsBest");
-    let cpsRunning = false, cpsCount = 0, cpsLeft = 10, cpsInt = null;
-    let cpsBest = Number(localStorage.getItem("kd_cps_best") || 0);
-    cpsBestEl.textContent = cpsBest;
-
-    function stopCps() {
-      clearInterval(cpsInt);
-      cpsRunning = false;
-      cpsStatus.textContent = `Bitti: ${cpsCount} tık (${(cpsCount / 10).toFixed(1)}/sn)`;
-      if (cpsCount > cpsBest) {
-        cpsBest = cpsCount;
-        localStorage.setItem("kd_cps_best", String(cpsBest));
-        cpsBestEl.textContent = cpsBest;
-        showToast("Yeni tıklama rekoru!");
-      }
-    }
-    cpsBtn.onclick = () => {
-      if (!cpsRunning) {
-        cpsRunning = true;
-        cpsCount = 1;
-        cpsLeft = 100;
-        cpsStatus.textContent = `1 tık • 10.0s`;
-        cpsInt = setInterval(() => {
-          cpsLeft -= 1;
-          cpsStatus.textContent = `${cpsCount} tık • ${(cpsLeft / 10).toFixed(1)}s`;
-          if (cpsLeft <= 0) stopCps();
-        }, 100);
-      } else {
-        cpsCount += 1;
-        cpsStatus.textContent = `${cpsCount} tık • ${(cpsLeft / 10).toFixed(1)}s`;
-      }
-    };
-    document.getElementById("cpsReset").onclick = () => {
-      clearInterval(cpsInt);
-      cpsRunning = false;
-      cpsCount = 0;
-      cpsStatus.textContent = "Hazır (10.0s)";
-    };
-
-    // 3. Sayı Tahmini
-    let secret = Math.floor(Math.random() * 100) + 1, tries = 0;
-    const guessOut = document.getElementById("guessOut");
-    const guessInput = document.getElementById("guessInput");
-    document.getElementById("guessBtn").onclick = () => {
-      const n = Number(guessInput.value);
-      if (!n || n < 1 || n > 100) { guessOut.textContent = "1-100 arası gir"; return; }
-      tries += 1;
-      if (n === secret) {
-        guessOut.textContent = `Bildin! (${tries} deneme)`;
-        showToast("Tebrikler!");
-      } else {
-        guessOut.textContent = n < secret ? "Daha büyük ▲" : "Daha küçük ▼";
-      }
-    };
-    document.getElementById("guessNew").onclick = () => {
-      secret = Math.floor(Math.random() * 100) + 1;
-      tries = 0;
-      guessInput.value = "";
-      guessOut.textContent = "Yeni sayı tuttum!";
-    };
-
-    // 4. Zar & Yazı-Tura
-    const luckOut = document.getElementById("luckOut");
-    document.getElementById("rollDice").onclick = () => {
-      luckOut.textContent = "Zar: " + (Math.floor(Math.random() * 6) + 1);
-    };
-    document.getElementById("flipCoin").onclick = () => {
-      luckOut.textContent = Math.random() < 0.5 ? "Yazı" : "Tura";
-    };
-
-    // 5. Ne Yapsam Üreticisi
-    const picks = {
-      izle: ["Kısa bir belgesel", "Klasik bir komedi bölümü", "Bilim-kurgu filmi", "Stand-up gösterisi", "Eski favori dizinden 1 bölüm"],
-      ye: ["Tost + ayran", "Bol malzemeli menemen", "Makarna (sade/salçalı)", "Ev yapımı sandviç", "Çorba + sıcak ekmek"],
-      yap: ["10 dakika yürüyüşe çık", "Masayı topla ve kahve yap", "1 şarkı açıp esneme yap", "Kısa bir mini oyun turu at", "Yarın için 3 maddelik liste yaz"]
-    };
-    document.querySelectorAll("[data-pick]").forEach(btn => {
-      btn.onclick = () => {
-        const list = picks[btn.dataset.pick];
-        document.getElementById("pickOut").textContent = list[Math.floor(Math.random() * list.length)];
       };
-    });
 
-    // 6. Canlı Anketler
-    const polls = [
-      { id: "p1", q: "Gece atıştırmalığı?", a: "Tost", b: "Hazır noodle", baseA: 64, baseB: 36 },
-      { id: "p2", q: "Mesajlaşırken?", a: "Yazılı mesaj", b: "Sesli mesaj", baseA: 72, baseB: 28 },
-      { id: "p3", q: "Hafta sonu modu?", a: "Evde sakinlik", b: "Dışarıda plan", baseA: 58, baseB: 42 },
-      { id: "p4", q: "Çalışırken?", a: "Tam sessizlik", b: "Müzik açık", baseA: 34, baseB: 66 }
-    ];
-    let pollIdx = 0;
-    const votes = JSON.parse(localStorage.getItem("kd_poll_votes") || "{}");
+      const toast = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1500);
+      }
 
-    function renderPoll() {
-      const p = polls[pollIdx];
-      document.getElementById("pollQ").textContent = p.q;
-      const choice = votes[p.id];
-      const a = p.baseA + (choice === "a" ? 1 : 0);
-      const b = p.baseB + (choice === "b" ? 1 : 0);
-      const total = a + b;
-      const pa = Math.round((a / total) * 100), pb = 100 - pa;
-
-      document.getElementById("pollBody").innerHTML = `
-        <div>
-          <button type="button" class="poll-opt ${choice === "a" ? "primary" : ""}" data-vote="a">
-            <span>${p.a}</span><span>${choice ? pa + "%" : ""}</span>
-          </button>
-          ${choice ? `<div class="poll-bar"><div class="poll-fill" style="width:${pa}%"></div></div>` : ""}
-        </div>
-        <div>
-          <button type="button" class="poll-opt ${choice === "b" ? "primary" : ""}" data-vote="b">
-            <span>${p.b}</span><span>${choice ? pb + "%" : ""}</span>
-          </button>
-          ${choice ? `<div class="poll-bar"><div class="poll-fill" style="width:${pb}%"></div></div>` : ""}
-        </div>`;
-
-      document.querySelectorAll("#pollBody [data-vote]").forEach(btn => {
-        btn.onclick = () => {
-          votes[p.id] = btn.dataset.vote;
-          localStorage.setItem("kd_poll_votes", JSON.stringify(votes));
-          renderPoll();
-        };
+      document.getElementById("tabs")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-view]");
+        if (!btn) return;
+        const view = btn.dataset.view;
+        document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("#cardsGrid .card").forEach((c) => {
+          c.style.display = (view === "all" || c.dataset.kind === view) ? "flex" : "none";
+        });
       });
-    }
-    document.getElementById("nextPollBtn").onclick = () => {
-      pollIdx = (pollIdx + 1) % polls.length;
-      renderPoll();
-    };
-    renderPoll();
 
-    // Kişilik Testi (Alt Bölüm)
-    const quizBox = document.getElementById("quizBox");
-    const quizQuestions = [
-      { q: "Hafta sonu planın son dakika iptal oldu. İlk tepkin?", opts: [
-        { t: "Pijamaları giyer, dizi/oyun moduna geçerim", k: "konfor" },
-        { t: "Hemen başka birini arayıp yeni plan kurarım", k: "sosyal" },
-        { t: "Kahveyle balkona çıkıp hayatı sorgularım", k: "filozof" }
-      ]},
-      { q: "Gece saat 02:30'da telefonun elinde. Ne yapıyorsun?", opts: [
-        { t: "Yatakta kıvrılıp rahat videolar izliyorum", k: "konfor" },
-        { t: "Grup sohbetinde goygoy döndürüyorum", k: "sosyal" },
-        { t: "Rastgele bir konu hakkında derin araştırmadayım", k: "filozof" }
-      ]},
-      { q: "Süper gücün olsa hangisini seçerdin?", opts: [
-        { t: "İstediğim an evime ışınlanmak", k: "konfor" },
-        { t: "Girdiğim her ortamda enerjiyi yükseltmek", k: "sosyal" },
-        { t: "İnsanların aklından geçenleri okuyabilmek", k: "filozof" }
-      ]}
-    ];
-    const quizRes = {
-      konfor: ["Konfor Ustası", "Evde kendi düzeninde mutlu olmak senin süper gücün."],
-      sosyal: ["Sosyal Enerji", "Ortamı hareketlendiren ve hızlı bağ kuran birisin."],
-      filozof:
+      const reflexPad = document.getElementById("reflexPad");
+      const reflexBestEl = document.getElementById("reflexBest");
+      let rState = "idle", rTimer = null, rStart = 0;
+      let rBest = Number(store.get("kd_reflex_best", 0)) || 0;
+      if (rBest && reflexBestEl) reflexBestEl.textContent = rBest + " ms";
+
+      reflexPad?.addEventListener("click", () => {
+        if (rState === "idle" || rState === "done") {
+          rState = "wait";
+          reflexPad.className = "reflex-pad wait";
+          reflexPad.textContent = "Bekle... yeşili görünce tıkla";
+          rTimer = setTimeout(() => {
+            rState = "go";
+            rStart = performance.now();
+            reflexPad.className = "reflex-pad go";
+            reflexPad.textContent = "ŞİMDİ TIKLA!";
+          }, 1100 + Math.random() * 2200);
+        } else if (rState === "wait") {
+          clearTimeout(rTimer);
+          rState = "idle";
+          reflexPad.className = "reflex-pad";
+          reflexPad.textContent = "Erken bastın! Tekrar tıkla";
+        } else if (rState === "go") {
+          const ms = Math.round(performance.now() - rStart);
+          rState = "done";
+          reflexPad.className = "reflex-pad";
+          reflexPad.textContent = ms + " ms — Tekrar dene";
+          if (!rBest || ms < rBest) {
+            rBest = ms;
+            store.set("kd_reflex_best", rBest);
+            if (reflexBestEl) reflexBestEl.textContent = rBest + " ms";
+            showToast("Yeni refleks rekoru!");
+          }
+        }
+      });
+
+      const cpsStatus = document.getElementById("cpsStatus");
+      const cpsBestEl = document.getElementById("cpsBest");
+      let cpsRunning = false, cpsCount = 0, cpsTicks = 100, cpsInt = null;
+      let cpsBest = Number(store.get("kd_cps_best", 0)) || 0;
+      if (cpsBestEl) cpsBestEl.textContent = cpsBest;
+
+      document.getElementById("cpsBtn")?.addEventListener("click", () => {
+        if (!cpsRunning) {
+          cpsRunning = true;
+          cpsCount = 1;
+          cpsTicks = 100;
+          cpsStatus.textContent = "1 tık • 10.0s";
+          cpsInt = setInterval(() => {
+            cpsTicks -= 1;
+            cpsStatus.textContent = `${cpsCount} tık • ${(cpsTicks / 10).toFixed(1)}s`;
+            if (cpsTicks <= 0) {
+              clearInterval(cpsInt);
+              cpsRunning = false;
+              cpsStatus.textContent = `Bitti: ${cpsCount} tık`;
+              if (cpsCount > cpsBest) {
+                cpsBest = cpsCount;
+                store.set("kd_cps_best", cpsBest);
+                if (cpsBestEl) cpsBestEl.textContent = cpsBest;
+                showToast("Yeni tıklama rekoru!");
+              }
+            }
+          }, 100);
+        } else {
+          cpsCount += 1;
+          cpsStatus.textContent = `${cpsCount} tık • ${(cpsTicks / 10).toFixed(1)}s`;
+        }
+      });
+
+      document.getElementById("cpsReset")?.addEventListener("click", () => {
+        clearInterval(cpsInt);
+        cpsRunning = false;
+        cpsCount = 0;
+        cpsStatus.textContent = "Hazır (10.0s)";
+      });
+
+      let secret = Math.floor(Math.random() * 100) + 1, tries = 0;
+      const guessOut = document.getElementById("guessOut");
+      const guessInput = document.getElementById("guessInput");
+      document.getElementById("guessBtn")?.addEventListener("click", () => {
+        const n = Number(guessInput?.value);
+        if (!n || n < 1 || n > 100) { guessOut.textContent = "1-100 arası gir"; return; }
+        tries += 1;
+        if (n === secret) { guessOut.textContent = `Bildin! (${tries} deneme)`; showToast("Tebrikler!"); }
+        else guessOut.textContent = n < secret ? "Daha büyük" : "Daha küçük";
+      });
+      document.getElementById("guessNew")?.addEventListener("click", () => {
+        secret = Math.floor(Math.random() * 100) + 1;
+        tries = 0;
+        if (guessInput) guessInput.value = "";
+        guessOut.textContent = "Yeni sayı tuttum";
+      });
+
+      const luckOut = document.getElementById("luckOut");
+      document.getElementById("rollDice")?.addEventListener("click", () => {
+        luckOut.textContent = "Zar: " + (Math.floor(Math.random() * 6) + 1);
+      });
+      document.getElementById("flipCoin")?.addEventListener("click", () => {
+        luckOut.textContent = Math.random() < 0.5 ? "Yazı" : "Tura";
+      });
+
+      const picks = {
+        izle: ["Belgesel", "Komedi bölümü", "Bilim-kurgu", "Stand-up"],
+        ye: ["Tost + ayran", "Menemen", "Makarna", "Çorba + ekmek"],
+        yap: ["10 dk yürüyüş", "Masayı topla", "Esneme yap", "3 maddelik liste"]
+      };
+      document.querySelectorAll("[data-pick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const arr = picks[btn.dataset.pick] || [];
+          document.getElementById("pickOut").textContent = arr[Math.floor(Math.random() * arr.length)] || "-";
+        });
+      });
+
+      const polls = [
+        { id: "p1", q: "Gece atıştırmalığı?", a: "Tost", b: "Noodle", baseA: 64, baseB: 36 },
+        { id: "p2", q: "Mesajlaşırken?", a: "Yazılı", b: "Sesli", baseA: 72, baseB: 28 },
+        { id: "p3", q: "Çalışırken?", a: "Sessiz", b: "Müzik", baseA: 34, baseB: 66 }
+      ];
+      let pollIdx = 0;
+      const votes = store.get("kd_poll_votes", {});
+
+      function renderPoll() {
+        const p = polls[pollIdx];
+        const pollQ = document.getElementById("pollQ");
+        const pollBody = document.getElementById("pollBody");
+        if (!p || !pollQ || !pollBody) return;
+        pollQ.textContent = p.q;
+        const choice = votes[p.id];
+        const a = p.baseA + (choice === "a" ? 1 : 0);
+        const b = p.baseB + (choice === "b" ? 1 : 0);
+        const pa = Math.round((a / (a + b)) * 100);
+        pollBody.innerHTML = "";
+        [["a", p.a, pa + "%"], ["b", p.b, (100 - pa) + "%"]].forEach(([key, label, pct]) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "poll-opt" + (choice === key ? " primary" : "");
+          btn.innerHTML = `<span>${label}</span><span>${choice ? pct : ""}</span>`;
+          btn.addEventListener("click", () => {
+            votes[p.id] = key;
+            store.set("kd_poll_votes", votes);
+            renderPoll();
+          });
+          pollBody.appendChild(btn);
+        });
+      }
+      document.getElementById("nextPollBtn")?.addEventListener("click", () => {
+        pollIdx = (pollIdx + 1) % polls.length;
+        renderPoll();
+      });
+      renderPoll();
+
+      const quizBox = document.getElementById("quizBox");
+      const quizQs = [
+        { q: "Plan iptal olunca?", opts: [{ t: "Evde dinlenirim", k: "konfor" }, { t: "Yeni plan kurarım", k: "sosyal" }, { t: "Düşünürüm", k: "filozof" }] },
+        { q: "Gece 02:30'da?", opts: [{ t: "Rahat video", k: "konfor" }, { t: "Grup sohbeti", k: "sosyal" }, { t: "Araştırma", k: "filozof" }] },
+        { q: "Süper güç?", opts: [{ t: "Işınlanma", k: "konfor" }, { t: "Enerji verme", k: "sosyal" }, { t: "Zihin okuma", k: "filozof" }] }
+      ];
+      const quizRes = { konfor: "Konfor Ustası", sosyal: "Sosyal Enerji", filozof: "Gece Filozofu" };
+      let qi = 0, qs = { konfor: 0, sosyal: 0, filozof: 0 };
+
+      function renderQuiz() {
+        if (!quizBox) return;
+        if (qi >= quizQs.length) {
+          const win = Object.keys(qs).reduce((a, b) => qs[a] >= qs[b] ? a : b);
+          quizBox.innerHTML = `<h3 style="margin:0 0 10px;">Sonuç: ${quizRes[win]}</h3><button type="button" class="primary" id="qRe">Tekrar Çöz</button>`;
+          document.getElementById("qRe")?.addEventListener("click", () => { qi = 0; qs = { konfor: 0, sosyal: 0, filozof: 0 }; renderQuiz(); });
+          return;
+        }
+        const cur = quizQs[qi];
+        quizBox.innerHTML = `<div class="card-head"><h3>Kişilik Testi</h3><span class="muted">${qi + 1}/${quizQs.length}</span></div><p style="font-weight:700;">${cur.q}</p><div class="quiz-options" id="qOpts"></div>`;
+        const el = document.getElementById("qOpts");
+        cur.opts.forEach((o) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = o.t;
+          b.addEventListener("click", () => { qs[o.k] += 1; qi += 1; renderQuiz(); });
+          el.
